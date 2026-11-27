@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import './App.css'
+import ProductosPage from './pages/ProductosPage'
 import ListaPractica from './practica/ListaPractica'
-import Lab10 from './Lab10'
 import PanelMateriales from './components/PanelMateriales'
+import Lab10 from './Lab10'
 
-// Menú simple para cambiar entre la práctica, el panel de insumos y el Lab 10.
+// Menú para navegar entre las vistas
 const vistas = [
+  { id: 'productos', texto: 'Catálogo de Productos (Lab 14)' },
   { id: 'practica', texto: 'Parte 1 · Práctica' },
   { id: 'panel', texto: 'Parte 2 · Panel de insumos' },
   { id: 'lab10', texto: 'Laboratorio 10' },
 ]
 
 function App() {
-  const [vista, setVista] = useState('practica')
+  const [vista, setVista] = useState('productos')
 
   return (
     <>
@@ -29,6 +31,7 @@ function App() {
           </button>
         ))}
       </nav>
+      {vista === 'productos' && <ProductosPage />}
       {vista === 'practica' && <ListaPractica />}
       {vista === 'panel' && <PanelMateriales />}
       {vista === 'lab10' && <Lab10 />}
